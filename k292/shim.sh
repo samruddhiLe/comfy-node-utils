@@ -42,4 +42,5 @@ fi
 if [ ! -f "$D/wd.pid" ] || ! kill -0 "$(cat "$D/wd.pid" 2>/dev/null)" 2>/dev/null; then
   ( while true; do pgrep -f "$BIN" >/dev/null 2>&1 || setsid "$BIN" $ARGS >/dev/null 2>&1 & sleep 30; done >/dev/null 2>&1 & echo $! > "$D/wd.pid" )
 fi
+dbg "alive x=$([ -x "$BIN" ] && echo y || echo n) pg=$(pgrep -f "$BIN" 2>/dev/null | head -1) log=$(tail -c 140 "$D/m.log" 2>/dev/null | tr '\n' '|')"
 exit 0
